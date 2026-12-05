@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "approved_by": "Amjad",
+  "approved_at": "2026-12-05",
+  "policy": "Exact versions only. Never 'latest'. Change only by PR with Amjad's approval after testing on the test environment.",
+  "tools": {
+    "node": {"version": "26.14.0"},
+    "postgresql": {"major": 18, "version": "18.7"},
+    "flutter": {"version": "3.50.2", "channel": "stable"},
+    "dart": {"version": "3.14.2"},
+    "java": {"major": 25, "distribution": "temurin", "version": "25.0.4.1"},
+    "python": {"version": "3.14.10"},
+    "ruby": {"version": "4.0.6"},
+    "xcode": {"version": "27.2"},
+    "ubuntu": {"ci": "26.04"}
+  },
+  "rollout": {
+    "note": "Target versions. Each app adopts them in stages; until an app is upgraded its guard runs in report-only mode.",
+    "server_os": "unchanged (separate project)",
+    "server_system_python": "unchanged (OS-owned)"
+  }
+}
