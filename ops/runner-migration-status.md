@@ -79,8 +79,8 @@ Each project conversation edits only its own section, through a small PR.
   Ubuntu. No server SSH keys are used; the jobs use store signing secrets, and
   the iOS job edits the owner's keychain list, so it needs the owner's account.
   This answers the open `fast-tokens-mac` question in the FAST section.
-- Workflow changes: [PR 9](https://github.com/amj14021/FAST_Tokens/pull/9)
-  (open): every self-hosted job and the release `validate` job run only for
+- Workflow changes merged: yes, [PR 9](https://github.com/amj14021/FAST_Tokens/pull/9)
+  (78a8a1b): every self-hosted job and the release `validate` job run only for
   `refs/heads/main`, so a manual start on another branch never reaches the
   Mac; `scripts/ci/check_workflows.rb` enforces it
 - Runners today: 1, `fast-tokens-mac`, owner's LaunchAgent, folder
@@ -91,5 +91,5 @@ Each project conversation edits only its own section, through a small PR.
   affect it (same user). Optional: the same job-started main-only hook as the
   other deploy runners. After the move, verify one main release run still
   publishes, and record it here.
-- Ready: no (waiting for PR 9 to merge; then yes)
+- Ready: yes
 - Last updated: 2026-12-10
