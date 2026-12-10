@@ -34,8 +34,7 @@ Each project conversation edits only its own section, through a small PR.
 
 ## Mokaab (amj14021/MokaabFlutter)
 
-- Workflow changes merged: no (Codex task sent 2026-12-10 ~17:55Z, branch
-  `codex/runner-isolation-labels`; pipeline PR, owner approves by number)
+- Workflow changes merged: yes (MokaabFlutter PR 165, merge 38590153, 2026-12-10 18:23Z)
 - Day-of commands ready: no (prepared after the workflow PR merges)
 - Runners today: 3, all under the owner's macOS user (verified 2026-12-10):
   `mokaab-mac-android` and `mokaab-mac-ci-3` (label `mokaab-android`),
@@ -50,5 +49,7 @@ Each project conversation edits only its own section, through a small PR.
 - Needs on the day: `chmod 700` on the owner's home (shared step with FAST);
   `ci-runner` needs Flutter, Node and PostgreSQL outside the owner's home
   (read-only check of their install paths before the day)
+- Day-of extra: job-started hook on the deploy runner that refuses jobs whose
+  ref is not `refs/heads/main` (personal repos have no runner groups)
 - Ready: no
 - Last updated: 2026-12-10
