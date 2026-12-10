@@ -19,17 +19,21 @@ Each project conversation edits only its own section, through a small PR.
 
 ## FAST (amj14021/FastFlutter)
 
-- Workflow changes merged: no (plan awaiting owner approval; Codex task not sent yet)
-- Day-of commands ready: no (prepared after the workflow PR merges)
-- Runners today: 2 seen in use, `fast-mac-android` (label `fast-android`) and
-  `fast-mac-ios` (label `fast-ios`); owner mentioned 3, confirm on the day
-- Runners after: 2 check runners under `ci-runner` (label `fast-ci`),
-  1 deploy runner on the owner's account (label `fast-deploy`, main only)
+- Workflow changes merged: yes, [PR 143](https://github.com/amj14021/FastFlutter/pull/143)
+  (860cf04) + test fix [PR 144](https://github.com/amj14021/FastFlutter/pull/144) (e628f69)
+- Day-of commands ready: yes (draft, Arabic, in the FAST project files:
+  `plans/2026-12-10-runner-isolation-dayof.ar.md`)
+- Runners today: 2, `fast-mac-android` (label `fast-android`) and
+  `fast-mac-ios` (label `fast-ios`), both on the owner's account
+- Runners after: 2 check runners under `ci-runner` (`fast-ci-1`, `fast-ci-2`,
+  label `fast-ci`), copied from the fast-ios runner files; `fast-mac-android`
+  re-registered as `fast-deploy` (label `fast-deploy`, main only, job-started
+  hook `~/.fast-deploy/runner-hooks/fast_deploy_job_guard.sh`)
 - Switch: repository variable `FAST_RUNNER_LAYOUT=isolated` (unset = today's layout)
-- Needs on the day: `chmod 700` on the owner's home (macOS default 750 lets
-  `staff` members list it); no extra tools for `ci-runner` (FAST checks use
-  only `/opt/homebrew`, git and python)
-- Ready: no
+- Needs on the day: `chmod 700` on the owner's home; no Flutter for
+  `ci-runner` (FAST checks use only `/opt/homebrew`, git and python). Share the
+  ci-runner background-service method with Mokaab.
+- Ready: no (waiting for the e628f69 deploy chain to pass the new guard)
 - Last updated: 2026-12-10
 
 ## Mokaab (amj14021/MokaabFlutter)
