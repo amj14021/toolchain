@@ -68,3 +68,28 @@ Each project conversation edits only its own section, through a small PR.
   ref is not `refs/heads/main` (personal repos have no runner groups)
 - Ready: no
 - Last updated: 2026-12-10
+
+## FAST Tokens (amj14021/FAST_Tokens)
+
+- Verdict: deploy-only runner. It does not move to `ci-runner`.
+  `fast-tokens-mac` (labels `fast-tokens-android`, `fast-tokens-ios`) runs only
+  the two store publishers (Google Play internal, TestFlight internal), called
+  from `deploy-mobile-internal.yml` on push to main or a manual start. There is
+  no `pull_request` trigger, and Flutter analysis and tests run on GitHub-hosted
+  Ubuntu. No server SSH keys are used; the jobs use store signing secrets, and
+  the iOS job edits the owner's keychain list, so it needs the owner's account.
+  This answers the open `fast-tokens-mac` question in the FAST section.
+- Workflow changes merged: yes, [PR 9](https://github.com/amj14021/FAST_Tokens/pull/9)
+  (78a8a1b): every self-hosted job and the release `validate` job run only for
+  `refs/heads/main`, so a manual start on another branch never reaches the
+  Mac; `scripts/ci/check_workflows.rb` enforces it
+- Runners today: 1, `fast-tokens-mac`, owner's LaunchAgent, folder
+  `~/actions-runners/fast-tokens`
+- Runners after: same, unchanged (no re-registration, no relabel)
+- Switch: none needed (no layout change)
+- Needs on the day: nothing to move. `chmod 700` on the owner's home does not
+  affect it (same user). Optional: the same job-started main-only hook as the
+  other deploy runners. After the move, verify one main release run still
+  publishes, and record it here.
+- Ready: yes
+- Last updated: 2026-12-10
