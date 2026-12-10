@@ -32,11 +32,23 @@ Each project conversation edits only its own section, through a small PR.
 - Ready: no
 - Last updated: 2026-12-10
 
-## Mokaab
+## Mokaab (amj14021/MokaabFlutter)
 
-- Workflow changes merged:
-- Day-of commands ready:
-- Runners today:
-- Runners after:
+- Workflow changes merged: no (Codex task sent 2026-12-10 ~17:55Z, branch
+  `codex/runner-isolation-labels`; pipeline PR, owner approves by number)
+- Day-of commands ready: no (prepared after the workflow PR merges)
+- Runners today: 3, all under the owner's macOS user (verified 2026-12-10):
+  `mokaab-mac-android` and `mokaab-mac-ci-3` (label `mokaab-android`),
+  `mokaab-mac-ios` (label `mokaab-ios`); folders `~/actions-runners/{mokaab-android,mokaab-ios,mokaab-ci-3}`
+- Runners after: 2 check runners under `ci-runner` (labels `mokaab-android`,
+  `mokaab-ios`: PR checks and Main Quality Checks), 1 deploy runner on the
+  owner's account (label `mokaab-deploy`, main only: production CD, web publish,
+  owner-checkout sync, mobile store builds that need the keychain signing material)
+- Switch: repository variable `MOKAAB_RUNNER_LAYOUT=isolated` (unset = today's layout)
+- Check jobs fail on purpose if they can read the owner's deploy state
+  (`scripts/ci/runner_isolation_check.sh`, active only when isolated)
+- Needs on the day: `chmod 700` on the owner's home (shared step with FAST);
+  `ci-runner` needs Flutter, Node and PostgreSQL outside the owner's home
+  (read-only check of their install paths before the day)
 - Ready: no
-- Last updated:
+- Last updated: 2026-12-10
