@@ -38,7 +38,7 @@ Each project conversation edits only its own section, through a small PR.
   so its jobs can still read the owner's keys. Not covered by FAST's PRs.
   Decide on the day: stop it until FAST_Tokens gets its own isolation change,
   or move it under `ci-runner` if it only runs checks. Owner decision needed.
-- Ready: no (waiting for the e628f69 deploy chain to pass the new guard)
+- Ready: yes (e628f69: checks, web, QA passed; backend deploy passed the guard via the QA exception)
 - Last updated: 2026-12-10
 
 ## Mokaab (amj14021/MokaabFlutter)
