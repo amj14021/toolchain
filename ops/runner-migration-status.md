@@ -35,7 +35,10 @@ Each project conversation edits only its own section, through a small PR.
 ## Mokaab (amj14021/MokaabFlutter)
 
 - Workflow changes merged: yes (MokaabFlutter PR 165, merge 38590153, 2026-12-10 18:23Z)
-- Day-of commands ready: no (prepared after the workflow PR merges)
+- Day-of commands ready: draft (2026-12-10): ci-runner gets its own Flutter 3.50.0 in
+  `/Users/ci-runner/flutter`; `mokaab-mac-android` stays on the owner account and is
+  relabelled `mokaab-deploy` via API (no re-registration); `mokaab-mac-ci-3` and
+  `mokaab-mac-ios` are re-registered under `ci-runner` as LaunchDaemons
 - Runners today: 3, all under the owner's macOS user (verified 2026-12-10):
   `mokaab-mac-android` and `mokaab-mac-ci-3` (label `mokaab-android`),
   `mokaab-mac-ios` (label `mokaab-ios`); folders `~/actions-runners/{mokaab-android,mokaab-ios,mokaab-ci-3}`
@@ -47,8 +50,11 @@ Each project conversation edits only its own section, through a small PR.
 - Check jobs fail on purpose if they can read the owner's deploy state
   (`scripts/ci/runner_isolation_check.sh`, active only when isolated)
 - Needs on the day: `chmod 700` on the owner's home (shared step with FAST);
-  `ci-runner` needs Flutter, Node and PostgreSQL outside the owner's home
-  (read-only check of their install paths before the day)
+  inventory done (read-only): Flutter and the Android SDK live in the owner's home;
+  Node, PostgreSQL 16, Python, Ruby and gh come from `/opt/homebrew` (usable as is).
+  Mokaab checks build no apps, so `ci-runner` needs only its own Flutter. Mac has 6
+  runners (3 Mokaab, 3 FAST incl. `fast-tokens-mac` for FAST_Tokens), all LaunchAgents
+  of the owner; 44G free disk
 - Day-of extra: job-started hook on the deploy runner that refuses jobs whose
   ref is not `refs/heads/main` (personal repos have no runner groups)
 - Ready: no
