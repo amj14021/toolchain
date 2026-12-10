@@ -33,6 +33,11 @@ Each project conversation edits only its own section, through a small PR.
 - Needs on the day: `chmod 700` on the owner's home; no Flutter for
   `ci-runner` (FAST checks use only `/opt/homebrew`, git and python). Share the
   ci-runner background-service method with Mokaab.
+- Third "FAST" runner on the Mac: `fast-tokens-mac` serves the separate
+  FAST_Tokens repository (not FastFlutter) and also runs as the owner's user,
+  so its jobs can still read the owner's keys. Not covered by FAST's PRs.
+  Decide on the day: stop it until FAST_Tokens gets its own isolation change,
+  or move it under `ci-runner` if it only runs checks. Owner decision needed.
 - Ready: no (waiting for the e628f69 deploy chain to pass the new guard)
 - Last updated: 2026-12-10
 
