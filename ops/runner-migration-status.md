@@ -44,10 +44,12 @@ Each project conversation edits only its own section, through a small PR.
 ## Mokaab (amj14021/MokaabFlutter)
 
 - Workflow changes merged: yes (MokaabFlutter PR 165, merge 38590153, 2026-12-10 18:23Z)
-- Day-of commands ready: draft (2026-12-10): ci-runner gets its own Flutter 3.50.0 in
+- Day-of commands ready: yes (2026-12-10, Arabic, Mokaab project files
+  `workflow-review/2026-12-10-أوامر-يوم-نقل-المشغلات-مكعب.md`): ci-runner gets its own Flutter 3.50.0 in
   `/Users/ci-runner/flutter`; `mokaab-mac-android` stays on the owner account and is
   relabelled `mokaab-deploy` via API (no re-registration); `mokaab-mac-ci-3` and
-  `mokaab-mac-ios` are re-registered under `ci-runner` as LaunchDaemons
+  `mokaab-mac-ios` are re-registered under `ci-runner` as system LaunchDaemons (`UserName=ci-runner`,
+  `runsvc.sh`); FAST can reuse the same service method
 - Runners today: 3, all under the owner's macOS user (verified 2026-12-10):
   `mokaab-mac-android` and `mokaab-mac-ci-3` (label `mokaab-android`),
   `mokaab-mac-ios` (label `mokaab-ios`); folders `~/actions-runners/{mokaab-android,mokaab-ios,mokaab-ci-3}`
@@ -66,7 +68,7 @@ Each project conversation edits only its own section, through a small PR.
   of the owner; 44G free disk
 - Day-of extra: job-started hook on the deploy runner that refuses jobs whose
   ref is not `refs/heads/main` (personal repos have no runner groups)
-- Ready: no
+- Ready: yes
 - Last updated: 2026-12-10
 
 ## FAST Tokens (amj14021/FAST_Tokens)
