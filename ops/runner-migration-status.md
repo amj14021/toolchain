@@ -38,7 +38,18 @@ Each project conversation edits only its own section, through a small PR.
   so its jobs can still read the owner's keys. Not covered by FAST's PRs.
   Decide on the day: stop it until FAST_Tokens gets its own isolation change,
   or move it under `ci-runner` if it only runs checks. Owner decision needed.
-- Ready: yes (e628f69: checks, web, QA passed; backend deploy passed the guard via the QA exception)
+- MIGRATED 2026-12-11 01:38Z (owner session, after Mokaab): ONE check runner
+  `fast-mac-ci` (id 23, label `fast-ci`) under `ci-runner`, copied from the
+  fast-ios runner (bin/externals symlinks made relative), system LaunchDaemon
+  `/Library/LaunchDaemons/actions.runner.fast.fast-mac-ci.plist` (`UserName=ci-runner`,
+  `runsvc.sh`). `fast-mac-android` (id 21) relabelled `fast-deploy` via API (name
+  unchanged), job-started hook `~/.fast-deploy/runner-hooks/fast_deploy_job_guard.sh`.
+  `fast-mac-ios` (id 22) removed. `FAST_RUNNER_LAYOUT=isolated` set.
+- Verified 01:40Z: Security Secret Scans dispatch on `fast-mac-ci`, isolation probe
+  passed in enforce mode (0 findings); QA diagnose on `fast-mac-android` with the
+  hook run, success.
+- Ready: done. Pending owner approval: delete `~/actions-runners/fast-ios` (~6 GB)
+  and `~/actions-runners/fast-android/_work` (~14 GB, regenerates).
 - Last updated: 2026-12-10
 
 ## Mokaab (amj14021/MokaabFlutter)
