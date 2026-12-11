@@ -53,23 +53,23 @@ Each project conversation edits only its own section, through a small PR.
 - Runners today: 3, all under the owner's macOS user (verified 2026-12-10):
   `mokaab-mac-android` and `mokaab-mac-ci-3` (label `mokaab-android`),
   `mokaab-mac-ios` (label `mokaab-ios`); folders `~/actions-runners/{mokaab-android,mokaab-ios,mokaab-ci-3}`
-- Runners after: 2 check runners under `ci-runner` (labels `mokaab-android`,
-  `mokaab-ios`: PR checks and Main Quality Checks), 1 deploy runner on the
-  owner's account (label `mokaab-deploy`, main only: production CD, web publish,
-  owner-checkout sync, mobile store builds that need the keychain signing material)
-- Switch: repository variable `MOKAAB_RUNNER_LAYOUT=isolated` (unset = today's layout)
-- Check jobs fail on purpose if they can read the owner's deploy state
-  (`scripts/ci/runner_isolation_check.sh`, active only when isolated)
-- Needs on the day: `chmod 700` on the owner's home (shared step with FAST);
-  inventory done (read-only): Flutter and the Android SDK live in the owner's home;
-  Node, PostgreSQL 16, Python, Ruby and gh come from `/opt/homebrew` (usable as is).
-  Mokaab checks build no apps, so `ci-runner` needs only its own Flutter. Mac has 6
-  runners (3 Mokaab, 3 FAST incl. `fast-tokens-mac` for FAST_Tokens), all LaunchAgents
-  of the owner; 44G free disk
-- Day-of extra: job-started hook on the deploy runner that refuses jobs whose
-  ref is not `refs/heads/main` (personal repos have no runner groups)
-- Ready: yes
-- Last updated: 2026-12-10
+- MIGRATED 2026-12-11 01:30Z (session with owner, Mac restarted first):
+  - `ci-runner` (UID 503, standard user) created; owner home `chmod 700`
+    (verified: `ci-runner` gets Permission denied on the owner home).
+  - `ci-runner` has its own Flutter 3.50.0 (ab2912035e) in `/Users/ci-runner/flutter`.
+  - Owner request: FEWER runners. `mokaab-mac-ci-3` and `mokaab-mac-ios` removed;
+    ONE check runner `mokaab-mac-ci` under `ci-runner` with both labels
+    `mokaab-android,mokaab-ios` (system LaunchDaemon
+    `/Library/LaunchDaemons/actions.runner.mokaab.mokaab-mac-ci.plist`,
+    `UserName=ci-runner`, runs `runsvc.sh`; `.path` = ci-runner Flutter + /opt/homebrew + system).
+  - `mokaab-mac-android` relabelled `mokaab-deploy` (owner account), job-started
+    hook `~/.mokaab-deploy/runner-hooks/mokaab_deploy_job_guard.sh` (main + this repo only).
+  - `MOKAAB_RUNNER_LAYOUT=isolated` set. First Main Quality Checks running on `mokaab-mac-ci`.
+- Recommendation for FAST (owner wants less Mac load): 1 check runner under
+  `ci-runner` instead of 2, plus `fast-deploy`. Reuse the LaunchDaemon method above.
+  `ci-runner` already exists and the owner home is already 700: skip those steps.
+- Ready: done (verification of check + deploy in progress)
+- Last updated: 2026-12-11
 
 ## FAST Tokens (amj14021/FAST_Tokens)
 
